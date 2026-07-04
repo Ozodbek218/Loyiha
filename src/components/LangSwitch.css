@@ -1,0 +1,16 @@
+.lang-switch {
+  display: inline-flex;
+  border-radius: 9999px;
+  padding: 0.125rem;
+  background: #ece3d8;
+}
+
+.lang-switch__option {
+  border-radius: 9999px;
+  padding: 0.35rem 0.65rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch__option--active {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}

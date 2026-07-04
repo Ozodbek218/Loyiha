@@ -1,0 +1,73 @@
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Toaster } from 'sonner';
+
+import { translations } from './data/translations.js';
+import { I18nCtx } from './context/I18nContext.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
+import { StoreProvider } from './context/StoreContext.jsx';
+import { useLocalStorage } from './hooks/useLocalStorage.js';
+
+import { Header } from './components/Header.jsx';
+import { Footer } from './components/Footer.jsx';
+import { CartDrawer } from './components/CartDrawer.jsx';
+
+import { HomePage } from './pages/HomePage.jsx';
+import { ProductsPage } from './pages/ProductsPage.jsx';
+import { ProductDetailPage } from './pages/ProductDetailPage.jsx';
+import { PortfolioPage } from './pages/PortfolioPage.jsx';
+import { AboutPage } from './pages/AboutPage.jsx';
+import { ContactPage } from './pages/ContactPage.jsx';
+import { WishlistPage, ComparePage } from './pages/WishlistComparePage.jsx';
+import { LoginPage, RegisterPage } from './pages/AuthPages.jsx';
+import { RequireAdmin, AdminLayout } from './pages/AdminPages.jsx';
+import './App.css';
+
+function Shell() {
+  const [cartOpen, setCartOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
+
+  return (
+    <div className="min-h-screen bg-elite-bg dark:bg-[#151312] text-zinc-900 dark:text-zinc-100">
+      <Header onCartOpen={() => setCartOpen(true)} />
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/product/:id" element={<ProductDetailPage />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/admin/*" element={<RequireAdmin><AdminLayout /></RequireAdmin>} />
+          <Route path="*" element={<div className="py-24 text-center text-zinc-500">404 — Page not found</div>} />
+        </Routes>
+      </main>
+      <Footer />
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      <Toaster richColors position="top-center" />
+    </div>
+  );
+}
+
+export default function App() {
+  const [lang, setLang] = useLocalStorage('elite_lang', 'uz');
+  const t = translations[lang];
+
+  return (
+    <I18nCtx.Provider value={{ lang, setLang, t }}>
+      <AuthProvider>
+        <StoreProvider>
+          <BrowserRouter>
+            <Shell />
+          </BrowserRouter>
+        </StoreProvider>
+      </AuthProvider>
+    </I18nCtx.Provider>
+  );
+}
