@@ -1,26 +1,192 @@
-.cart-drawer {
+/* =========================================
+   Cart Drawer Styles
+   ========================================= */
+
+/* Backdrop (Orqa fon) */
+.cart-backdrop {
   position: fixed;
   inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
   z-index: 60;
 }
 
-.cart-drawer__overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-}
-
-.cart-drawer__panel {
+/* Asosiy Drawer konteyneri */
+.cart-drawer {
   position: fixed;
   right: 0;
   top: 0;
   height: 100%;
-  width: min(400px, 92vw);
+  width: 400px;
+  max-width: 92vw;
+  background-color: #FCFAF7;
+  border-left: 1px solid #d6d6c7;
+  z-index: 61;
   display: flex;
   flex-direction: column;
 }
+.dark .cart-drawer {
+  background-color: #09090b; /* zinc-950 */
+  border-left-color: #27272a; /* zinc-800 */
+}
 
-.cart-drawer__items {
+/* Header qismi */
+.cart-drawer__header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid #eadfd2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dark .cart-drawer__header {
+  border-bottom-color: #27272a;
+}
+
+.cart-drawer__title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-family: 'Display', serif; /* Agar maxsus font bo'lmasa, o'zingiznikini yozing */
+}
+
+.cart-drawer__close-btn {
+  color: #71717a;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 4px;
+}
+
+/* Body (Mahsulotlar ro'yxati) */
+.cart-drawer__body {
   flex: 1;
   overflow: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Tailwind'dagi space-y-4 o'rniga */
+}
+
+.cart-drawer__empty {
+  color: #71717a;
+  padding-top: 40px;
+  text-align: center;
+}
+
+/* Bitta mahsulot qatori */
+.cart-drawer__item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cart-drawer__item-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  background-color: #efe7dc;
+}
+
+.cart-drawer__item-info {
+  flex: 1;
+}
+
+.cart-drawer__item-name {
+  font-size: 14.3px;
+  font-weight: 500;
+}
+
+.cart-drawer__item-price {
+  font-size: 13px;
+  color: #71717a;
+}
+
+/* Sonini kamaytirish/ko'paytirish tugmalari */
+.cart-drawer__qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.cart-drawer__qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: #f0e6da;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+.cart-drawer__qty-btn:hover {
+  background-color: #e6d9c9;
+}
+.dark .cart-drawer__qty-btn {
+  background-color: #18181b;
+  color: #fff;
+}
+.dark .cart-drawer__qty-btn:hover {
+  background-color: #27272a;
+}
+
+.cart-drawer__qty-value {
+  width: 28px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* O'chirish tugmasi */
+.cart-drawer__remove-btn {
+  color: #a1a1aa;
+  background: none;
+  border: none;
+  font-size: 0.875rem;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.cart-drawer__remove-btn:hover {
+  color: #ef4444;
+}
+
+/* Footer (Jami summa va Checkout) */
+.cart-drawer__footer {
+  border-top: 1px solid #eadfd2;
+  padding: 16px 20px;
+  background-color: #f9f3ec;
+}
+.dark .cart-drawer__footer {
+  border-top-color: #27272a;
+  background-color: rgba(24, 24, 27, 0.8);
+}
+
+.cart-drawer__total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.cart-drawer__total-value {
+  font-weight: 600;
+}
+
+.cart-drawer__checkout-btn {
+  width: 100%;
+  border-radius: 9999px;
+  padding: 12px 0;
+  background-color: #8B5E3C; /* bg-elite-primary o'rniga (hover rangiga moslashtirildi) */
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.cart-drawer__checkout-btn:hover {
+  background-color: #7a5234;
 }

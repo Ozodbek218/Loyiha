@@ -191,16 +191,53 @@ export function HomePage() {
           </div>
         </div>
       </section>
+<section className="py-20 bg-gradient-to-r from-[#f9f3ec] via-[#f3e8db] to-[#f9f3ec] dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 border-y border-[#e3cfbb] dark:border-zinc-800">
+  <div className="max-w-7xl mx-auto px-5">
+    <div className="text-center mb-12">
+      <span className="inline-block px-5 py-2 rounded-full bg-[#231915] text-white text-sm font-medium dark:bg-[#deb78d] dark:text-[#231915]">
+        {t.trusted.badge}
+      </span>
 
-      {/* Partners / CTA strip */}
-      <section className="py-14 bg-[#f3e8db] dark:bg-zinc-950 border-y border-[#e3cfbb] dark:border-zinc-900">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-wrap items-center justify-between gap-6">
-          <div className="text-zinc-500 text-sm">Trusted by • Akfa • Artel • Hilton Tashkent • IT Park • Chorsu • Grand Mir</div>
-          <Link to="/contact" className="rounded-full px-5 py-3 bg-[#231915] text-white dark:bg-[#deb78d] dark:text-[#29180c]">
-            Free measurement
-          </Link>
+      <h2 className="mt-5 text-4xl font-bold text-[#231915] dark:text-white">
+        {t.trusted.title}
+      </h2>
+
+      <p className="mt-4 max-w-2xl mx-auto text-zinc-600 dark:text-zinc-400 leading-7">
+        {t.trusted.description}
+      </p>
+    </div>
+
+    <div className="flex flex-wrap justify-center gap-5">
+      {t.trusted.companies.map((company) => (
+        <div
+          key={company}
+          className="group min-w-[170px] rounded-2xl border border-[#e3cfbb] dark:border-zinc-700 bg-white dark:bg-zinc-900 px-8 py-6 text-center shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer"
+        >
+          <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#f3e8db] dark:bg-zinc-800 flex items-center justify-center text-xl font-bold text-[#8b5e3c]">
+            {company.charAt(0)}
+          </div>
+
+          <h3 className="font-semibold text-[#231915] dark:text-white group-hover:text-[#b8865b] transition">
+            {company}
+          </h3>
         </div>
-      </section>
+      ))}
+    </div>
+
+    <div className="mt-14 flex justify-center">
+      <Link
+        to="/contact"
+        className="group inline-flex items-center gap-3 rounded-full bg-[#231915] px-8 py-4 text-white font-semibold shadow-lg hover:scale-105 transition-all duration-300 dark:bg-[#deb78d] dark:text-[#231915]"
+      >
+        {t.trusted.button}
+
+        <span className="group-hover:translate-x-1 transition-transform">
+          →
+        </span>
+      </Link>
+    </div>
+  </div>
+</section>
     </div>
   );
 }

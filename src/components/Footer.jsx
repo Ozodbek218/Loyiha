@@ -5,45 +5,70 @@ import './Footer.css';
 export function Footer() {
   const { t } = useI18n();
   return (
-    <footer className="mt-20 border-t border-[#e5d4c2] dark:border-zinc-800 bg-[#f3ebe2] dark:bg-zinc-950">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 grid md:grid-cols-4 gap-10 text-[14px] text-zinc-600 dark:text-zinc-400">
-        <div>
-          <div className="font-display text-[22px] text-zinc-900 dark:text-zinc-100 mb-2">ELITE DOOR</div>
-          <p className="max-w-[260px]">{t.footer.tagline}</p>
-          <div className="mt-4 flex gap-3 text-zinc-500">
-            <a href="#" className="hover:text-elite-primary">TG</a>
-            <a href="#" className="hover:text-elite-primary">WA</a>
-            <a href="#" className="hover:text-elite-primary">IG</a>
+    <footer className="footer">
+      <div className="footer__container">
+        {/* Column 1: Logo & Tagline */}
+        <div className="footer__column">
+          <div className="footer__logo">ELITE DOOR</div>
+          <p className="footer__tagline">{t.footer.tagline}</p>
+          <div className="footer__social">
+            <a href="#" className="footer__social-link">TG</a>
+            <a href="#" className="footer__social-link">WA</a>
+            <a href="#" className="footer__social-link">IG</a>
           </div>
         </div>
-        <div>
-          <div className="font-medium text-zinc-800 dark:text-zinc-200 mb-3">{t.footer.quick}</div>
-          <ul className="space-y-2">
-            <li><Link to="/products" className="hover:text-elite-primary">{t.nav.products}</Link></li>
-            <li><Link to="/portfolio" className="hover:text-elite-primary">{t.nav.portfolio}</Link></li>
-            <li><Link to="/about" className="hover:text-elite-primary">{t.nav.about}</Link></li>
-            <li><Link to="/contact" className="hover:text-elite-primary">{t.nav.contact}</Link></li>
+
+        {/* Column 2: Quick Links */}
+        <div className="footer__column">
+          <div className="footer__section-title">{t.footer.quick}</div>
+          <ul className="footer__list">
+            <li className="footer__list-item">
+              <Link to="/products" className="footer__link">{t.nav.products}</Link>
+            </li>
+            <li className="footer__list-item">
+              <Link to="/portfolio" className="footer__link">{t.nav.portfolio}</Link>
+            </li>
+            <li className="footer__list-item">
+              <Link to="/about" className="footer__link">{t.nav.about}</Link>
+            </li>
+            <li className="footer__list-item">
+              <Link to="/contact" className="footer__link">{t.nav.contact}</Link>
+            </li>
           </ul>
         </div>
-        <div>
-          <div className="font-medium text-zinc-800 dark:text-zinc-200 mb-3">{t.footer.catalog}</div>
-          <ul className="space-y-2 text-[13.7px]">
-            <li>{t.categories.doors}</li>
-            <li>{t.categories.kitchen}</li>
-            <li>{t.categories.wardrobe}</li>
-            <li>{t.categories.office}</li>
+
+        {/* Column 3: Catalog */}
+        <div className="footer__column">
+          <div className="footer__section-title">{t.footer.catalog}</div>
+          <ul className="footer__list footer__list--small">
+            <li className="footer__list-item">
+            <Link to="/products" className="footer__link">{t.nav.products}</Link>
+            </li>
+            <li className="footer__list-item">
+              <Link to="/products?category=kitchen" className="footer__link">{t.categories.kitchen}</Link>
+            </li>
+            <li className="footer__list-item">
+              <Link to="/products?category=wardrobe" className="footer__link">{t.categories.wardrobe}</Link>
+            </li>
+            <li className="footer__list-item">
+              <Link to="/products?category=office" className="footer__link">{t.categories.office}</Link>
+            </li>
           </ul>
         </div>
-        <div>
-          <div className="font-medium text-zinc-800 dark:text-zinc-200 mb-3">{t.footer.contacts}</div>
-          <div className="space-y-1.5">
+
+        {/* Column 4: Contacts */}
+        <div className="footer__column">
+          <div className="footer__section-title">{t.footer.contacts}</div>
+          <div className="footer__contact-info">
             <div>+998 78 150-45-45</div>
             <div>hello@elitedoor.uz</div>
             <div>Tashkent, Chilanzar</div>
           </div>
         </div>
       </div>
-      <div className="border-t border-[#e3cfbb] dark:border-zinc-800 py-4 text-center text-[12.7px] text-zinc-500">
+
+      {/* Bottom Copyright */}
+      <div className="footer__bottom">
         © 2026 Elite Door • {t.footer.rights}
       </div>
     </footer>

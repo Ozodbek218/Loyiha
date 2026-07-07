@@ -1,2 +1,114 @@
+/* PortfolioPage.css */
+
 .portfolio-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+@media (min-width: 640px) { .portfolio-page { padding: 48px 32px; } }
+@media (min-width: 1024px) { .portfolio-page { padding: 48px 40px; } }
+
+.portfolio-container {
+  width: 100%;
+}
+
+.portfolio-title {
+  font-family: var(--font-display, system-ui);
+  font-size: 44px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.portfolio-subtitle {
+  color: #aaaaaa;
+  font-size: 17px;
+  margin-bottom: 32px;
+}
+
+/* Filter Buttons */
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  border: 1px solid #444444;
+  background-color: #1f1f1f;
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background-color: #2a2a2a;
+  border-color: #555555;
+}
+
+.filter-btn.active {
+  background-color: #211610;
+  border-color: #9c6644;
+  color: #ffffff;
+}
+
+/* Portfolio Grid */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.portfolio-card {
+  background-color: #1f1f1f;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #333333;
+  text-align: left;
+  transition: transform 0.3s;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-8px);
+}
+
+.portfolio-image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.portfolio-card:hover .portfolio-image {
+  transform: scale(1.04);
+}
+
+.portfolio-card-title {
+  padding: 16px;
+  font-weight: 500;
+  color: #e5e5e5;
+  font-size: 15.5px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-image {
+  max-height: 86vh;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  cursor: zoom-out;
 }

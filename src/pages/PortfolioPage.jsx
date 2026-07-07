@@ -16,50 +16,66 @@ export function PortfolioPage() {
   const { t } = useI18n();
   const [cat, setCat] = useState('all');
   const [modal, setModal] = useState(null);
-  const filt = cat === 'all' ? portfolioItems : portfolioItems.filter(i => i.cat === cat);
+
+  const filt = cat === 'all' 
+    ? portfolioItems 
+    : portfolioItems.filter(i => i.cat === cat);
+
   const curr = portfolioItems.find(i => i.id === modal);
 
   return (
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12">
-      <h1 className="font-display text-[44px]">{t.portfolio.title}</h1>
-      <p className="text-zinc-600 dark:text-zinc-400 mb-6">{t.portfolio.subtitle}</p>
+    <div className="portfolio-page">
+      <div className="portfolio-container">
+        <h1 className="portfolio-title">{t.portfolio.title}</h1>
+        <p className="portfolio-subtitle">{t.portfolio.subtitle}</p>
 
-      <div className="flex gap-2 flex-wrap mb-6">
-        {['all', 'doors', 'kitchen', 'wardrobe', 'office'].map(c => (
-          <button
-            key={c}
-            onClick={() => setCat(c)}
-            className={`px-4 py-2 rounded-full text-[13.5px] border ${cat === c ? 'bg-[#241812] text-white border-[#241812] dark:bg-[#e0ae7a] dark:text-[#25170b] dark:border-[#e0ae7a]' : 'bg-white dark:bg-zinc-900 border-[#e2cfba] dark:border-zinc-800'}`}
-          >{c}</button>
-        ))}
+        {/* Category Filters */}
+        <div className="filter-buttons">
+          {['all', 'doors', 'kitchen', 'wardrobe', 'office'].map(c => (
+            <button
+              key={c}
+              onClick={() => setCat(c)}
+              className={`filter-btn ${cat === c ? 'active' : ''}`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        {/* Portfolio Grid */}
+        <div className="portfolio-grid">
+          {filt.map(it => (
+            <button
+              key={it.id}
+              onClick={() => setModal(it.id)}
+              className="portfolio-card"
+            >
+              <img src={it.img} className="portfolio-image" alt={it.title} />
+              <div className="portfolio-card-title">{it.title}</div>
+            </button>
+          ))}
+        </div>
+
+        {/* Modal */}
+        <AnimatePresence>
+          {curr && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="modal-overlay"
+              onClick={() => setModal(null)}
+            >
+              <img 
+                src={curr.img} 
+                className="modal-image" 
+                alt={curr.title} 
+                onClick={e => e.stopPropagation()}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filt.map(it => (
-          <button
-            key={it.id}
-            onClick={() => setModal(it.id)}
-            className="group text-left rounded-[22px] overflow-hidden ring-1 ring-[#e7d5c3] dark:ring-zinc-800 bg-white dark:bg-zinc-900"
-          >
-            <img src={it.img} className="h-64 w-full object-cover group-hover:scale-[1.03] transition" alt={it.title} />
-            <div className="p-4 font-medium">{it.title}</div>
-          </button>
-        ))}
-      </div>
-
-      <AnimatePresence>
-        {curr && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/70 z-70 flex items-center justify-center p-4"
-            onClick={() => setModal(null)}
-          >
-            <img src={curr.img} className="max-h-[86vh] rounded-2xl shadow-2xl" alt={curr.title} />
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

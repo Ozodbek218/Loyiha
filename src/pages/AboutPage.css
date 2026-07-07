@@ -1,2 +1,116 @@
+/* AboutPage.css */
+
 .about-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 20px;
+}
+
+@media (min-width: 640px) {
+  .about-page {
+    padding: 3rem 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-page {
+    padding: 3rem 40px;
+  }
+}
+
+.about-container {
+  width: 100%;
+}
+
+/* Title & Lead */
+.about-title {
+  font-family: var(--font-display, system-ui);
+  font-size: 44px;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.about-lead {
+  font-size: 17px;
+  color: #52525b;
+  max-width: 48rem;
+  line-height: 1.6;
+}
+
+/* Main Grid */
+.about-grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Image */
+.about-image {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Mission */
+.about-mission {
+  display: flex;
+  flex-direction: column;
+}
+
+.mission-title {
+  font-family: var(--font-display, system-ui);
+  font-size: 28px;
+  margin-bottom: 1rem;
+}
+
+.mission-text {
+  color: #52525b;
+  line-height: 1.7;
+}
+
+/* Milestones */
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.milestone-card {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eadfd2;
+}
+
+/* Team */
+.team-title {
+  font-family: var(--font-display, system-ui);
+  font-size: 30px;
+  margin: 3rem 0 1.25rem;
+}
+
+.team-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.team-member {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  color: white;
+  border: 1px solid #eadfd2;
+  font-weight: 500;
 }

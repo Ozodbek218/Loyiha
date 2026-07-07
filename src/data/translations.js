@@ -1,7 +1,38 @@
 export const translations = {
   uz: {
-    nav: { home: "Bosh sahifa", products: "Mahsulotlar", portfolio: "Portfolio", about: "Kompaniya", contact: "Aloqa", admin: "Admin", login: "Kirish", logout: "Chiqish" },
-    common: { search: "Qidirish", filter: "Filtr", sort: "Saralash", all: "Barchasi", add_to_cart: "Savatga", buy: "Buyurtma", view: "Ko'rish", wishlist: "Sevimlilar", compare: "Taqqoslash", close: "Yopish", save: "Saqlash", cancel: "Bekor qilish", edit: "Tahrirlash", delete: "O'chirish", loading: "Yuklanmoqda...", readMore: "Batafsil" },
+    nav: { 
+      home: "Bosh sahifa", 
+      products: "Mahsulotlar", 
+      portfolio: "Portfolio", 
+      about: "Kompaniya", 
+      contact: "Aloqa", 
+      admin: "Admin", 
+      login: "Kirish", 
+      logout: "Chiqish" 
+    },
+    common: { 
+      search: "Qidirish", 
+      filter: "Filtr", 
+      sort: "Saralash", 
+      all: "Barchasi", 
+      add_to_cart: "Savatga", 
+      buy: "Buyurtma", 
+      view: "Ko'rish", 
+      wishlist: "Sevimlilar", 
+      compare: "Taqqoslash", 
+      close: "Yopish", 
+      save: "Saqlash", 
+      cancel: "Bekor qilish", 
+      edit: "Tahrirlash", 
+      delete: "O'chirish", 
+      loading: "Yuklanmoqda...", 
+      readMore: "Batafsil",
+      added_to_cart: "Savatga qo'shildi",
+      removed_from_wishlist: "Sevimlilardan olib tashlandi",
+      added_to_wishlist: "Sevimlilarga qo'shildi",
+      in_cart: "Savatda",
+      saved: "Saqlangan"
+    },
     hero: {
       eyebrow: "Elite Door • 2009 yildan",
       h1: "O'zbek hunarmandchiligidan ilhomlangan premium mebel",
@@ -36,6 +67,20 @@ export const translations = {
         { num: "04", title: "Montaj & kafolat", body: "Professional montaj + 5 yillik rasmiy kafolat." }
       ]
     },
+"trusted": {
+  "badge": "Bizga ishonishadi",
+  "title": "Bizga ishonadigan kompaniyalar",
+  "description": "Elite Door O'zbekistonning yetakchi kompaniyalari, mehmonxonalari va biznes markazlari bilan muvaffaqiyatli hamkorlik qilib kelmoqda.",
+  "button": "Bog'lanish",
+  "companies": [
+    "AKFA",
+    "Artel",
+    "Hilton Tashkent",
+    "IT Park",
+    "Chorsu bozori",
+    "Grand Mir"
+  ]
+},
     faq: {
       title: "Ko'p so'raladigan savollar",
       items: [
@@ -45,8 +90,25 @@ export const translations = {
         { q: "To'lov qanday amalga oshiriladi?", a: "50% avans, qolgani montaj oldidan to'lanadi. Naqd, karta va muddatli to'lov mavjud." }
       ]
     },
-    footer: { tagline: "Premium eshik va mebel ishlab chiqarish. Toshkent.", rights: "Barcha huquqlar himoyalangan.", quick: "Tezkor havolalar", catalog: "Katalog", contacts: "Kontaktlar" },
-    products_page: { title: "Katalog", subtitle: "Interyer eshiklari • Oshxonalar • Shkaflar • Ofis", searchPh: "Mahsulot, material...", price: "Narx", newest: "Yangi", popular: "Mashhur", low: "Arzonroq", high: "Qimmatroq", in_stock: "Omborda", made_to_order: "Buyurtma asosida" },
+    footer: { 
+      tagline: "Premium eshik va mebel ishlab chiqarish. Toshkent.", 
+      rights: "Barcha huquqlar himoyalangan.", 
+      quick: "Tezkor havolalar", 
+      catalog: "Katalog", 
+      contacts: "Kontaktlar" 
+    },
+    products_page: { 
+      title: "Katalog", 
+      subtitle: "Interyer eshiklari • Oshxonalar • Shkaflar • Ofis", 
+      searchPh: "Mahsulot, material...", 
+      price: "Narx", 
+      newest: "Yangi", 
+      popular: "Mashhur", 
+      low: "Arzonroq", 
+      high: "Qimmatroq", 
+      in_stock: "Omborda", 
+      made_to_order: "Buyurtma asosida" 
+    },
     product_card: { from: "dan", order: "Buyurtma", details: "Batafsil" },
     cart: { title: "Savatcha", empty: "Savatcha bo'sh", total: "Jami", checkout: "Buyurtmani rasmiylashtirish", remove: "O'chirish" },
     wishlist_page: { title: "Sevimlilar" },
@@ -64,7 +126,7 @@ export const translations = {
       p: "O'lchov bepul. 24 soat ichida javob beramiz.",
       name: "Ismingiz", phone: "Telefon", message: "Xabar", send: "Yuborish",
       address: "Manzil", address_v: "Toshkent, Chilonzor, Qatortol 2-uy",
-      hours: "Ish vaqti", hours_v: "Du–Shan 9:00–19:00"
+      hours: "Ish vaqti", hours_v: "Du–Yak 8:00–20:00"
     },
     auth: {
       login: "Kirish", register: "Ro'yxatdan o'tish", email: "Email", password: "Parol",
@@ -84,9 +146,10 @@ export const translations = {
     },
     categories: { doors: "Interyer eshiklari", kitchen: "Oshxona mebellari", wardrobe: "Shkaflar", office: "Ofis mebellari", custom: "Maxsus buyurtma" }
   },
+
   ru: {
     nav: { home: "Главная", products: "Каталог", portfolio: "Портфолио", about: "О компании", contact: "Контакты", admin: "Админ", login: "Войти", logout: "Выйти" },
-    common: { search: "Поиск", filter: "Фильтр", sort: "Сортировка", all: "Все", add_to_cart: "В корзину", buy: "Заказать", view: "Смотреть", wishlist: "Избранное", compare: "Сравнение", close: "Закрыть", save: "Сохранить", cancel: "Отмена", edit: "Редактировать", delete: "Удалить", loading: "Загрузка...", readMore: "Подробнее" },
+    common: { search: "Поиск", filter: "Фильтр", sort: "Сортировка", all: "Все", add_to_cart: "В корзину", buy: "Заказать", view: "Смотреть", wishlist: "Избранное", compare: "Сравнение", close: "Закрыть", save: "Сохранить", cancel: "Отмена", edit: "Редактировать", delete: "Удалить", loading: "Загрузка...", readMore: "Подробнее", added_to_cart: "добавлен в корзину", removed_from_wishlist: "удалён из избранного", added_to_wishlist: "добавлен в избранное", in_cart: "В корзине", saved: "Сохранено" },
     hero: {
       eyebrow: "Elite Door • с 2009",
       h1: "Премиальная мебель, вдохновленная узбекским ремеслом",
@@ -118,6 +181,20 @@ export const translations = {
         { num: "04", title: "Монтаж & гарантия", body: "Профессиональный монтаж + официальная гарантия 5 лет." }
       ]
     },
+"trusted": {
+  "badge": "Нам доверяют",
+  "title": "Компании, которые нам доверяют",
+  "description": "Elite Door успешно сотрудничает с ведущими компаниями, гостиницами и бизнес-центрами Узбекистана.",
+  "button": "Связаться с нами",
+  "companies": [
+    "AKFA",
+    "Artel",
+    "Hilton Tashkent",
+    "IT Park",
+    "Базар Чорсу",
+    "Grand Mir"
+  ]
+},
     faq: {
       title: "Часто задаваемые вопросы",
       items: [
@@ -152,7 +229,7 @@ export const translations = {
       login: "Вход", register: "Регистрация", email: "Email", password: "Пароль",
       first: "Имя", last: "Фамилия", phone: "Телефон", confirm: "Подтвердите пароль",
       remember: "Запомнить меня", forgot: "Забыли пароль?",
-      no_account: "Нет аккаунта?", have_account: "Есть аккаунта?",
+      no_account: "Нет аккаунта?", have_account: "Есть аккаунт?",
       create: "Зарегистрироваться", signin: "Войти",
       demo_admin: "Демо админ: admin@elitedoor.uz / elite123"
     },
@@ -166,9 +243,10 @@ export const translations = {
     },
     categories: { doors: "Межкомнатные двери", kitchen: "Кухонная мебель", wardrobe: "Гардеробы", office: "Офисная мебель", custom: "На заказ" }
   },
+
   en: {
     nav: { home: "Home", products: "Products", portfolio: "Portfolio", about: "About", contact: "Contact", admin: "Admin", login: "Login", logout: "Logout" },
-    common: { search: "Search", filter: "Filter", sort: "Sort", all: "All", add_to_cart: "Add to cart", buy: "Order", view: "View", wishlist: "Wishlist", compare: "Compare", close: "Close", save: "Save", cancel: "Cancel", edit: "Edit", delete: "Delete", loading: "Loading...", readMore: "Details" },
+    common: { search: "Search", filter: "Filter", sort: "Sort", all: "All", add_to_cart: "Add to cart", buy: "Order", view: "View", wishlist: "Wishlist", compare: "Compare", close: "Close", save: "Save", cancel: "Cancel", edit: "Edit", delete: "Delete", loading: "Loading...", readMore: "Details", added_to_cart: "added to cart", removed_from_wishlist: "removed from wishlist", added_to_wishlist: "added to wishlist", in_cart: "In Cart", saved: "Saved" },
     hero: {
       eyebrow: "Elite Door • Est. 2009",
       h1: "Premium furniture inspired by Uzbek craftsmanship",
@@ -200,6 +278,20 @@ export const translations = {
         { num: "04", title: "Install & Warranty", body: "Professional installation + 5-year official warranty." }
       ]
     },
+"trusted": {
+  "badge": "Trusted by",
+  "title": "Companies That Trust Us",
+  "description": "Elite Door successfully cooperates with leading companies, hotels and business centers across Uzbekistan.",
+  "button": "Contact Us",
+  "companies": [
+    "AKFA",
+    "Artel",
+    "Hilton Tashkent",
+    "IT Park",
+    "Chorsu Bazaar",
+    "Grand Mir"
+  ]
+},
     faq: {
       title: "Frequently Asked Questions",
       items: [

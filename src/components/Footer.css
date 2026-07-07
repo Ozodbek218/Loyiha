@@ -1,18 +1,149 @@
+/* =========================================
+   Footer Styles
+   ========================================= */
+
+/* Asosiy Footer konteyneri */
 .footer {
-  margin-top: 5rem;
+  margin-top: 80px;
+  border-top: 1px solid #e5d4c2;
+  background-color: #f3ebe2;
+}
+.dark .footer {
+  border-top-color: #27272a;
+  background-color: #09090b;
 }
 
-.footer__section {
+/* Ichki Grid Konteyner */
+.footer__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 20px;
   display: grid;
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  font-size: 14px;
+  color: #52525b;
+  font-size: 17px;
+  font-weight: 600;
+}
+.dark .footer__container {
+  color: #a1a1aa;
 }
 
-.footer__links {
+/* Responsive: Tablet va Desktop */
+@media (min-width: 640px) {
+  .footer__container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .footer__container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer__container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+/* Har bir Ustun */
+.footer__column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo */
+.footer__logo {
+  font-family: 'Display', serif;
+  font-size: 22px;
+  color: #18181b;
+  margin-bottom: 8px;
+}
+.dark .footer__logo {
+  color: #f4f4f5;
+}
+
+/* Tagline (Tavsif) */
+.footer__tagline {
+  max-width: 260px;
+  line-height: 1.6;
+}
+
+/* Ijtimoiy Tarmoqlar */
+.footer__social {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  color: #71717a;
+}
+
+.footer__social-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer__social-link:hover {
+  color: #8B5E3C; /* elite-primary */
+}
+
+/* Ustun Sarlavhalari */
+.footer__section-title {
+  font-weight: 500;
+  color: #27272a;
+  margin-bottom: 12px;
+}
+.dark .footer__section-title {
+  color: #e4e4e7;
+}
+
+/* Ro'yxatlar */
+.footer__list {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.footer__links li + li {
-  margin-top: 0.5rem;
+.footer__list--small {
+  font-size: 13.7px;
+}
+
+.footer__list-item {
+  margin: 0;
+}
+
+/* Havolalar */
+.footer__link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer__link:hover {
+  color: #8B5E3C; /* elite-primary */
+}
+
+/* Kontakt Ma'lumotlari */
+.footer__contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Pastki Copyright Qismi */
+.footer__bottom {
+  border-top: 1px solid #e3cfbb;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 12.7px;
+  color: #71717a;
+}
+.dark .footer__bottom {
+  border-top-color: #27272a;
 }

@@ -26,12 +26,13 @@ import './App.css';
 function Shell() {
   const [cartOpen, setCartOpen] = useState(false);
   const location = useLocation();
+   const hideHeader = location.pathname === "/login";
 
   useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
 
   return (
     <div className="min-h-screen bg-elite-bg dark:bg-[#151312] text-zinc-900 dark:text-zinc-100">
-      <Header onCartOpen={() => setCartOpen(true)} />
+      {!hideHeader && <Header onCartOpen={() => setCartOpen(true)} />}
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -62,11 +63,11 @@ export default function App() {
   return (
     <I18nCtx.Provider value={{ lang, setLang, t }}>
       <AuthProvider>
-        <StoreProvider>
-          <BrowserRouter>
+        <BrowserRouter>
+          <StoreProvider>
             <Shell />
-          </BrowserRouter>
-        </StoreProvider>
+          </StoreProvider>
+        </BrowserRouter>
       </AuthProvider>
     </I18nCtx.Provider>
   );
