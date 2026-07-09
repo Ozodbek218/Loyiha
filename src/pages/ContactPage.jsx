@@ -38,9 +38,9 @@ export function ContactPage() {
 
           <div className="contact-details">
             <div><b>{t.contact_page.address}:</b> {t.contact_page.address_v}</div>
-            <div><b>Tel:</b> +998 78 150-45-45</div>
+            <div><b>Tel:</b> +998 94 398-25-55</div>
             <div><b>Email:</b> hello@elitedoor.uz</div>
-            <div><b>Telegram / WhatsApp:</b> +998 90 987-65-43</div>
+            <div><b>Telegram / WhatsApp:</b> +998 20 016-08-52</div>
             <div><b>{t.contact_page.hours}:</b> {t.contact_page.hours_v}</div>
           </div>
 

@@ -90,7 +90,7 @@ export function ProductsPage() {
                 >⇄</button>
               </div>
             </div>
-            <div className="p-4">
+            {/* <div className="p-4">
               <div className="text-[11.6px] uppercase tracking-wide text-zinc-500">{t.categories[p.category]}</div>
               <Link to={`/product/${p.id}`} className="font-medium hover:text-elite-primary">{p.name[lang]}</Link>
               <div className="text-[13.7px] text-zinc-500 mt-1">{p.desc[lang]}</div>
@@ -101,7 +101,53 @@ export function ProductsPage() {
                   className="px-3.5 py-2 rounded-full text-[13px] bg-elite-primary text-white hover:bg-[#7b5233]"
                 >{t.product_card.order}</button>
               </div>
-            </div>
+            </div> */}
+
+
+            <div className="p-4">
+  <div className="text-[11.6px] uppercase tracking-wide text-zinc-500">
+    {t.categories[p.category]}
+  </div>
+
+  <Link
+    to={`/product/${p.id}`}
+    className="font-medium hover:text-elite-primary"
+  >
+    {p.name[lang]}
+  </Link>
+
+  <div className="text-[13.7px] text-zinc-500 mt-1">
+    {p.desc[lang]}
+  </div>
+
+  <div className="mt-3">
+    <div className="flex items-center justify-between">
+      <div className="font-semibold">
+        {p.price === 0 ? "—" : formatUZS(p.price)}
+      </div>
+
+      <span
+        className={`text-sm font-medium ${
+          p.stock > 0 ? "text-green-600" : "text-red-600"
+        }`}
+      >
+        {p.stock > 0 ? `Omborda: ${p.stock} ta` : "Tugagan"}
+      </span>
+    </div>
+
+    <button
+      onClick={() => addToCart(p.id)}
+      disabled={p.stock === 0}
+      className={`w-full mt-3 px-3.5 py-2 rounded-full text-[13px] ${
+        p.stock === 0
+          ? "bg-gray-400 cursor-not-allowed text-white"
+          : "bg-elite-primary text-white hover:bg-[#7b5233]"
+      }`}
+    >
+      {p.stock === 0 ? "Tugagan" : t.product_card.order}
+    </button>
+  </div>
+</div>
           </div>
         ))}
       </div>

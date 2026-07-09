@@ -12,9 +12,9 @@ export function Footer() {
           <div className="footer__logo">ELITE DOOR</div>
           <p className="footer__tagline">{t.footer.tagline}</p>
           <div className="footer__social">
-            <a href="#" className="footer__social-link">TG</a>
-            <a href="#" className="footer__social-link">WA</a>
-            <a href="#" className="footer__social-link">IG</a>
+            <a href="https://t.me/Hojiakbar_255" className="footer__social-link">T</a>
+            <a href="https://wa.me/qr/VEKUZFFJM2HEP1" className="footer__social-link">W</a>
+            <a href="https://www.instagram.com/hojiakbar__255?igsh=MXQwamloaDl3dXhiNQ==" className="footer__social-link">I</a>
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export function Footer() {
         <div className="footer__column">
           <div className="footer__section-title">{t.footer.contacts}</div>
           <div className="footer__contact-info">
-            <div>+998 78 150-45-45</div>
+            <div>+998 94 398-25-55</div>
             <div>hello@elitedoor.uz</div>
             <div>Tashkent, Chilanzar</div>
           </div>

@@ -7,7 +7,14 @@ import './CartDrawer.css';
 
 export function CartDrawer({ open, onClose }) {
   const { t, lang } = useI18n();
-  const { cart, setCart, products, addToCart } = useStore();
+  // const { cart, setCart, products, addToCart } = useStore();
+  const {
+  cart,
+  setCart,
+  products,
+  setProducts,
+  addToCart,
+} = useStore();
 
   const items = cart
     .map(c => {

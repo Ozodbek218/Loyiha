@@ -16,7 +16,7 @@ export function AboutPage() {
         <div className="about-grid">
           {/* Left Image */}
           <img
-            src="https://images.pexels.com/photos/7166633/pexels-photo-7166633.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=720"
+            src="https://www.krosswood.com/cdn/shop/files/Door_S-045_Bedroom_SecondaryGuest_Designer_sSignature_20260329_1.jpg?v=1774888454&width=1024"
             className="about-image"
             alt=""
           />
@@ -40,7 +40,7 @@ export function AboutPage() {
         <h3 className="team-title">{t.about_page.team}</h3>
         
         <div className="team-grid">
-          {['Rustam X. — Founder', 'Aziza K. — Lead Designer', 'Timur N. — Master Joiner', 'Malika S. — PM'].map(n => (
+          {['Xojiakbar V. — Founder', 'Ahmadxon A. — Lead Designer', 'Ozodbek T. — Master Joiner', 'Otabek A. — PM'].map(n => (
             <div key={n} className="team-member">
               {n}
             </div>
