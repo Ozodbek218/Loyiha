@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useI18n } from '../context/I18nContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
+import { sendContactToTelegram } from '../services/telegram.js';
 import './ContactPage.css';
 
 export function ContactPage() {
@@ -23,6 +24,8 @@ export function ContactPage() {
       read: false, 
       date: new Date().toISOString().slice(0, 10) 
     }, ...messages]);
+
+    sendContactToTelegram({ name: form.name, phone: form.phone, message: form.message });
     
     toast.success('Message sent');
     setForm({ name: '', phone: '', message: '' });

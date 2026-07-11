@@ -10,7 +10,7 @@ export function ProductDetailPage() {
   const { t, lang } = useI18n();
   const p = products.find(x => x.id === id);
 
-  if (!p) return <div className="p-12 text-center text-zinc-500">Product not found</div>;
+  if (!p) return <div className="p-12 text-center text-zinc-500 dark:text-zinc-400">Product not found</div>;
 
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 grid lg:grid-cols-2 gap-12">
@@ -18,11 +18,11 @@ export function ProductDetailPage() {
         <img src={p.image} className="w-full h-[520px] object-cover" alt={p.name[lang]} />
       </div>
       <div>
-        <div className="text-[12px] uppercase tracking-widest text-elite-clay">{t.categories[p.category]}</div>
-        <h1 className="font-display text-[44px] leading-tight mt-2">{p.name[lang]}</h1>
+        <div className="text-[12px] uppercase tracking-widest text-elite-clay dark:text-amber-300/85">{t.categories[p.category]}</div>
+        <h1 className="font-display text-[44px] leading-tight mt-2 text-zinc-900 dark:text-zinc-50">{p.name[lang]}</h1>
         <div className="mt-2 text-amber-500">{"★".repeat(Math.round(p.rating))} <span className="text-zinc-500 text-sm ml-1">{p.rating}</span></div>
         <p className="mt-5 text-zinc-600 dark:text-zinc-300 text-[17px]">{p.desc[lang]}</p>
-        <div className="mt-6 text-[26px] font-semibold">
+        <div className="mt-6 text-[26px] font-semibold text-zinc-900 dark:text-zinc-100">
           {p.price === 0 ? 'Narx kelishiladi / Price on request' : formatUZS(p.price)}
         </div>
         <div className="mt-6 flex gap-3 flex-wrap">

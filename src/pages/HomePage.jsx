@@ -1,16 +1,45 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { useI18n } from '../context/I18nContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import { formatUZS } from '../components/Icon.jsx';
+import { sendReviewToTelegram } from '../services/telegram.js';
 import './HomePage.css';
 
 export function HomePage() {
   const { t, lang } = useI18n();
-  const { products, addToCart, toggleWishlist, wishlist, reviews } = useStore();
+  const { products, addToCart, toggleWishlist, wishlist, reviews, setReviews } = useStore();
+  const { user } = useAuth();
   const featured = products.filter(p => p.featured);
   const navigate = useNavigate();
   const [openFaq, setOpenFaq] = useState(null);
+  const [expandedDesc, setExpandedDesc] = useState({});
+  const [reviewName, setReviewName] = useState('');
+  const [reviewText, setReviewText] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewHover, setReviewHover] = useState(0);
+
+  const handleReviewSubmit = (e) => {
+    e.preventDefault();
+    if (!reviewName.trim() || !reviewText.trim()) return;
+    const initials = reviewName.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    const newReview = {
+      id: 'r_' + Date.now(),
+      name: reviewName.trim(),
+      rating: reviewRating,
+      approved: false,
+      avatar: initials,
+      text: { uz: reviewText.trim(), ru: reviewText.trim(), en: reviewText.trim() }
+    };
+    setReviews(prev => [...prev, newReview]);
+    sendReviewToTelegram({ name: reviewName.trim(), rating: reviewRating, text: reviewText.trim() });
+    setReviewName('');
+    setReviewText('');
+    setReviewRating(5);
+    toast.success(t.reviews_section.success);
+  };
 
   return (
     <div>
@@ -93,11 +122,12 @@ export function HomePage() {
                   >♥</button>
                 </div>
                 <div className="p-4">
-                  <div className="font-medium">{p.name[lang]}</div>
-                  <div className="text-zinc-500 text-[13.8px] mt-1 line-clamp-1">{p.desc[lang]}</div>
+                  <div className="text-[11.6px] uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{t.categories[p.category]}</div>
+                  <div className="font-medium text-zinc-900 dark:text-zinc-100 truncate">{p.name[lang]}</div>
+                  <div onClick={() => setExpandedDesc(prev => ({ ...prev, [p.id]: !prev[p.id] }))} className="text-zinc-500 dark:text-zinc-400 text-[13.5px] mt-1 cursor-pointer select-none hover:text-elite-primary dark:hover:text-amber-400 transition" style={expandedDesc[p.id] ? { display: '-webkit-box', WebkitLineClamp: 'unset', WebkitBoxOrient: 'vertical', overflow: 'visible' } : { display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.desc[lang]}</div>
                   <div className="flex items-center justify-between mt-3">
-                    <div className="font-semibold text-[15.2px] text-zinc-800 dark:text-zinc-100">{formatUZS(p.price)}</div>
-                    <button onClick={() => navigate(`/product/${p.id}`)} className="text-[13px] px-3 py-1.5 rounded-full bg-[#f2e6d9] dark:bg-zinc-800">{t.product_card.details}</button>
+                    <div className="font-semibold text-[14px] text-zinc-800 dark:text-zinc-100">{formatUZS(p.price)}</div>
+                    <button onClick={() => navigate(`/product/${p.id}`)} className="text-[12.5px] px-3.5 py-1.5 rounded-full bg-[#f2e6d9] dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium">{t.product_card.details}</button>
                   </div>
                 </div>
               </div>
@@ -147,7 +177,7 @@ export function HomePage() {
       {/* Testimonials */}
       <section className="py-16 bg-[#f5ede4]/60 dark:bg-zinc-950/30 border-y border-[#e6d2bc] dark:border-zinc-900">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-          <h3 className="font-display text-[36px] mb-7">Testimonials</h3>
+          <h3 className="font-display text-[36px] mb-7">{t.reviews_section.title}</h3>
           <div className="grid md:grid-cols-3 gap-6">
             {reviews.filter(r => r.approved).map(r => (
               <div key={r.id} className="bg-white dark:bg-zinc-900 rounded-[20px] ring-1 ring-[#e7d6c5] dark:ring-zinc-800 p-6">
@@ -161,6 +191,50 @@ export function HomePage() {
                 <p className="text-[14.8px] text-zinc-600 dark:text-zinc-300">"{r.text[lang]}"</p>
               </div>
             ))}
+          </div>
+
+          {/* Review form */}
+          <div className="mt-10 bg-white dark:bg-zinc-900 rounded-[20px] ring-1 ring-[#e7d6c5] dark:ring-zinc-800 p-6 max-w-2xl">
+            <h4 className="font-display text-[22px] mb-4">{t.reviews_section.leave}</h4>
+            <form onSubmit={handleReviewSubmit} className="space-y-4">
+              <input
+                type="text"
+                placeholder={t.reviews_section.name_ph}
+                value={reviewName}
+                onChange={e => setReviewName(e.target.value)}
+                className="review-input"
+                required
+              />
+              <div>
+                <div className="text-sm font-medium mb-1 text-zinc-600 dark:text-zinc-400">{t.reviews_section.stars}</div>
+                <div className="flex gap-1">
+                  {[1, 2, 3, 4, 5].map(s => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => setReviewRating(s)}
+                      onMouseEnter={() => setReviewHover(s)}
+                      onMouseLeave={() => setReviewHover(0)}
+                      className="text-2xl transition-colors"
+                      style={{ color: s <= (reviewHover || reviewRating) ? '#f59e0b' : '#d4d4d8' }}
+                    >
+                      ★
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <textarea
+                placeholder={t.reviews_section.text_ph}
+                value={reviewText}
+                onChange={e => setReviewText(e.target.value)}
+                className="review-input review-textarea"
+                rows={4}
+                required
+              />
+              <button type="submit" className="review-submit-btn">
+                {t.reviews_section.submit}
+              </button>
+            </form>
           </div>
         </div>
       </section>

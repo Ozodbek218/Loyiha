@@ -1,6 +1,8 @@
 import { createContext, useContext } from 'react';
 import { toast } from 'sonner';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
+import { auth, googleProvider } from '../config/firebase.js';
+import { signInWithPopup } from 'firebase/auth';
 
 export const AuthCtx = createContext({});
 
@@ -16,6 +18,7 @@ export function AuthProvider({ children }) {
     name: input.name || [input.first, input.last].filter(Boolean).join(' ').trim() || normalizeEmail(input.email).split('@')[0],
     role,
     phone: input.phone || '',
+    avatar: input.avatar || '',
     provider,
     password: input.password ?? '',
   });
@@ -27,7 +30,7 @@ export function AuthProvider({ children }) {
       const adminUser = buildUser({ email: normalizedEmail, name: 'Elite Admin', password: 'elite123' }, 'admin', 'email');
       setUsers(prev => (prev.some(u => normalizeEmail(u.email) === normalizedEmail) ? prev : [adminUser, ...prev]));
       setUser({ ...adminUser, password: undefined });
-      toast.success('Welcome, Admin');
+      toast.success('Siz adminsiz');
       return { ok: true, user: { ...adminUser, password: undefined } };
     }
 
@@ -71,13 +74,28 @@ export function AuthProvider({ children }) {
   };
 
   const socialLogin = async () => {
-    const providerEmail = `google-${Date.now()}@elitedoor.uz`;
-    const socialUser = buildUser({ email: providerEmail, name: 'Google User', password: '' }, 'user', 'google');
-    setUsers(prev => (prev.some(u => normalizeEmail(u.email) === normalizeEmail(socialUser.email)) ? prev : [socialUser, ...prev]));
-    const safeUser = { ...socialUser, password: undefined };
-    setUser(safeUser);
-    toast.success('Signed in with Google');
-    return { ok: true, user: safeUser };
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const firebaseUser = result.user;
+      const googleUser = buildUser({
+        email: firebaseUser.email,
+        name: firebaseUser.displayName || 'Google User',
+        phone: firebaseUser.phoneNumber || '',
+        password: '',
+      }, 'user', 'google');
+      setUsers(prev => (prev.some(u => normalizeEmail(u.email) === normalizeEmail(googleUser.email)) ? prev : [googleUser, ...prev]));
+      const safeUser = { ...googleUser, password: undefined };
+      setUser(safeUser);
+      toast.success('Signed in with Google');
+      return { ok: true, user: safeUser };
+    } catch (err) {
+      if (err.code === 'auth/popup-closed-by-user') {
+        toast.error('Google oynasi yopildi');
+      } else {
+        toast.error('Google bilan kirishda xatolik');
+      }
+      return { ok: false, user: null };
+    }
   };
 
   const logout = () => {
@@ -85,8 +103,18 @@ export function AuthProvider({ children }) {
     toast('Logged out');
   };
 
+  const updateUser = (fields) => {
+    setUser(prev => {
+      if (!prev) return prev;
+      const updated = { ...prev, ...fields };
+      setUsers(prevUsers => prevUsers.map(u => u.id === updated.id ? { ...u, ...fields } : u));
+      toast.success('Profil yangilandi');
+      return updated;
+    });
+  };
+
   return (
-    <AuthCtx.Provider value={{ user, users, login, register, logout, socialLogin }}>
+    <AuthCtx.Provider value={{ user, users, login, register, logout, socialLogin, updateUser }}>
       {children}
     </AuthCtx.Provider>
   );

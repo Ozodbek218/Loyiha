@@ -16,14 +16,22 @@
 .portfolio-title {
   font-family: var(--font-display, system-ui);
   font-size: 44px;
-  color: #ffffff;
+  color: #18181b;
   margin-bottom: 8px;
 }
 
+.dark .portfolio-title {
+  color: #ffffff;
+}
+
 .portfolio-subtitle {
-  color: #aaaaaa;
+  color: #71717a;
   font-size: 17px;
   margin-bottom: 32px;
+}
+
+.dark .portfolio-subtitle {
+  color: #aaaaaa;
 }
 
 /* Filter Buttons */
@@ -38,19 +46,36 @@
   padding: 10px 20px;
   border-radius: 9999px;
   font-size: 13.5px;
-  border: 1px solid #444444;
-  background-color: #1f1f1f;
-  color: #e0e0e0;
+  border: 1px solid #d6d3cd;
+  background-color: #ffffff;
+  color: #3f3f46;
   cursor: pointer;
   transition: all 0.2s;
 }
 
+.dark .filter-btn {
+  border-color: #444444;
+  background-color: #1f1f1f;
+  color: #e0e0e0;
+}
+
 .filter-btn:hover {
+  background-color: #f5f0eb;
+  border-color: #c4bfb8;
+}
+
+.dark .filter-btn:hover {
   background-color: #2a2a2a;
   border-color: #555555;
 }
 
 .filter-btn.active {
+  background-color: #211610;
+  border-color: #9c6644;
+  color: #ffffff;
+}
+
+.dark .filter-btn.active {
   background-color: #211610;
   border-color: #9c6644;
   color: #ffffff;
@@ -64,12 +89,17 @@
 }
 
 .portfolio-card {
-  background-color: #1f1f1f;
+  background-color: #ffffff;
   border-radius: 22px;
   overflow: hidden;
-  border: 1px solid #333333;
+  border: 1px solid #e5d7c8;
   text-align: left;
   transition: transform 0.3s;
+}
+
+.dark .portfolio-card {
+  background-color: #1f1f1f;
+  border-color: #333333;
 }
 
 .portfolio-card:hover {
@@ -90,8 +120,12 @@
 .portfolio-card-title {
   padding: 16px;
   font-weight: 500;
-  color: #e5e5e5;
+  color: #18181b;
   font-size: 15.5px;
+}
+
+.dark .portfolio-card-title {
+  color: #e5e5e5;
 }
 
 /* Modal */

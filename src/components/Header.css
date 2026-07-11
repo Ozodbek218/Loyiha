@@ -174,6 +174,18 @@
   justify-content: center;
 }
 
+.my-orders-btn {
+  position: relative;
+}
+
+.my-orders-letter {
+  font-family: var(--font-display, system-ui);
+  font-weight: 700;
+  font-size: 15px;
+  color: #8B5E3C;
+}
+.dark .my-orders-letter { color: #dfb792; }
+
 /* Divider */
 .header-divider {
   width: 1px;
@@ -242,4 +254,32 @@
 
 .dark .logout-btn {
   background-color: #27272a;
+}
+
+.back-btn {
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background-color: #f5f0eb;
+  color: #52525b;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid #e5d7c8;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.back-btn:hover {
+  background-color: #8B5E3C;
+  color: #fff;
+  border-color: #8B5E3C;
+}
+.dark .back-btn {
+  background-color: #2a2a2a;
+  color: #d4d4d8;
+  border-color: #3a3a3a;
+}
+.dark .back-btn:hover {
+  background-color: #dfb792;
+  color: #1a1a1a;
+  border-color: #dfb792;
 }

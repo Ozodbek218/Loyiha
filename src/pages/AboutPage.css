@@ -28,6 +28,11 @@
   font-size: 44px;
   line-height: 1.1;
   margin-bottom: 0.5rem;
+  color: #18181b;
+}
+
+.dark .about-title {
+  color: #f4f4f5;
 }
 
 .about-lead {
@@ -35,6 +40,10 @@
   color: #52525b;
   max-width: 48rem;
   line-height: 1.6;
+}
+
+.dark .about-lead {
+  color: #a1a1aa;
 }
 
 /* Main Grid */
@@ -69,6 +78,11 @@
   font-family: var(--font-display, system-ui);
   font-size: 28px;
   margin-bottom: 1rem;
+  color: #18181b;
+}
+
+.dark .mission-title {
+  color: #f4f4f5;
 }
 
 .mission-text {
@@ -76,21 +90,178 @@
   line-height: 1.7;
 }
 
+.dark .mission-text {
+  color: #a1a1aa;
+}
+
 /* Milestones */
-.milestones-grid {
+.section-title {
+  font-family: var(--font-display, system-ui);
+  font-size: 30px;
+  margin: 3rem 0 1.25rem;
+  color: #18181b;
+}
+
+.dark .section-title {
+  color: #f4f4f5;
+}
+
+.milestones-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   margin-top: 1.5rem;
 }
 
+@media (max-width: 768px) {
+  .milestones-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .milestone-card {
-  background-color: rgba(0, 0, 0, 0.05);
-  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.04);
+  border-radius: 14px;
   padding: 1rem 1.25rem;
-  font-size: 0.875rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   border: 1px solid #eadfd2;
+  text-align: center;
+}
+
+.dark .milestone-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: #3f3f46;
+}
+
+.milestone-year {
+  font-family: var(--font-display, system-ui);
+  font-size: 26px;
+  font-weight: 700;
+  color: #8B5E3C;
+}
+
+.dark .milestone-year {
+  color: #dfb792;
+}
+
+.milestone-text {
+  font-size: 13px;
+  color: #52525b;
+  margin-top: 4px;
+}
+
+.dark .milestone-text {
+  color: #a1a1aa;
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat-card {
+  background-color: rgba(139, 94, 60, 0.06);
+  border: 1px solid #eadfd2;
+  border-radius: 16px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.dark .stat-card {
+  background-color: rgba(223, 183, 146, 0.08);
+  border-color: #3f3f46;
+}
+
+.stat-num {
+  font-family: var(--font-display, system-ui);
+  font-size: 32px;
+  font-weight: 700;
+  color: #8B5E3C;
+}
+
+.dark .stat-num {
+  color: #dfb792;
+}
+
+.stat-label {
+  font-size: 13.5px;
+  color: #52525b;
+  margin-top: 2px;
+}
+
+.dark .stat-label {
+  color: #a1a1aa;
+}
+
+/* Values */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.value-card {
+  background-color: #ffffff;
+  border: 1px solid #eadfd2;
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.value-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.dark .value-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: #3f3f46;
+}
+
+.dark .value-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.value-icon {
+  font-size: 28px;
+  margin-bottom: 0.5rem;
+}
+
+.value-title {
+  font-family: var(--font-display, system-ui);
+  font-weight: 700;
+  font-size: 15px;
+  color: #18181b;
+}
+
+.dark .value-title {
+  color: #f4f4f5;
+}
+
+.value-text {
+  font-size: 13.5px;
+  color: #52525b;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.dark .value-text {
+  color: #a1a1aa;
 }
 
 /* Team */
@@ -98,19 +269,91 @@
   font-family: var(--font-display, system-ui);
   font-size: 30px;
   margin: 3rem 0 1.25rem;
+  color: #18181b;
+}
+
+.dark .team-title {
+  color: #f4f4f5;
 }
 
 .team-grid {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 
-.team-member {
-  background-color: rgba(0, 0, 0, 0.05);
+.team-card {
+  background-color: #ffffff;
   border-radius: 16px;
   padding: 1.25rem 1.5rem;
-  color: white;
   border: 1px solid #eadfd2;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.team-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.dark .team-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: #3f3f46;
+}
+
+.dark .team-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.team-avatar {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.team-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.team-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #18181b;
+}
+
+.dark .team-name {
+  color: #f4f4f5;
+}
+
+.team-role {
+  font-size: 13px;
+  color: #8B5E3C;
   font-weight: 500;
+}
+
+.dark .team-role {
+  color: #dfb792;
+}
+
+.team-bio {
+  font-size: 13.5px;
+  color: #71717a;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.dark .team-bio {
+  color: #a1a1aa;
 }

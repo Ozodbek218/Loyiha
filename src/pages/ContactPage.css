@@ -22,20 +22,32 @@
 
 /* Chap taraf */
 .contact-info {
+  color: #3f3f46;
+}
+
+.dark .contact-info {
   color: #e5e5e5;
 }
 
 .contact-title {
   font-family: var(--font-display, system-ui);
   font-size: 44px;
-  color: #ffffff;
+  color: #18181b;
   margin-bottom: 12px;
 }
 
+.dark .contact-title {
+  color: #ffffff;
+}
+
 .contact-description {
-  color: #aaaaaa;
+  color: #71717a;
   font-size: 17px;
   line-height: 1.6;
+}
+
+.dark .contact-description {
+  color: #aaaaaa;
 }
 
 .contact-details {
@@ -44,9 +56,18 @@
   flex-direction: column;
   gap: 14px;
   font-size: 15.5px;
+  color: #3f3f46;
+}
+
+.dark .contact-details {
+  color: #d4d4d8;
 }
 
 .contact-details b {
+  color: #8B5E3C;
+}
+
+.dark .contact-details b {
   color: #dfb792;
 }
 
@@ -55,23 +76,37 @@
   margin-top: 28px;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid #3a3a3a;
+  border: 1px solid #e5d7c8;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dark .map-wrapper {
+  border-color: #3a3a3a;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
 }
 
 .map-frame {
   width: 100%;
   height: 270px;
-  background-color: #1f1f1f;
+  background-color: #f5f0eb;
   border: none;
+}
+
+.dark .map-frame {
+  background-color: #1f1f1f;
 }
 
 /* Forma */
 .contact-form {
-  background-color: #1f1f1f;
+  background-color: #ffffff;
   border-radius: 24px;
   padding: 32px;
-  border: 1px solid #3a3a3a;
+  border: 1px solid #e5d7c8;
+}
+
+.dark .contact-form {
+  background-color: #1f1f1f;
+  border-color: #3a3a3a;
 }
 
 .form-group {
@@ -81,20 +116,30 @@
 .form-label {
   display: block;
   font-size: 14.5px;
-  color: #cccccc;
+  color: #52525b;
   margin-bottom: 8px;
+}
+
+.dark .form-label {
+  color: #cccccc;
 }
 
 .form-input {
   width: 100%;
   padding: 14px 18px;
   border-radius: 12px;
-  background-color: #2a2a2a;
-  border: 1px solid #444444;
-  color: #ffffff;
+  background-color: #f5f0eb;
+  border: 1px solid #d6d3cd;
+  color: #18181b;
   font-size: 15.5px;
   outline: none;
   transition: all 0.2s;
+}
+
+.dark .form-input {
+  background-color: #2a2a2a;
+  border-color: #444444;
+  color: #ffffff;
 }
 
 .form-input:focus {

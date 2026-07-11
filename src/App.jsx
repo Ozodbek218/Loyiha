@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
 
@@ -10,7 +10,6 @@ import { useLocalStorage } from './hooks/useLocalStorage.js';
 
 import { Header } from './components/Header.jsx';
 import { Footer } from './components/Footer.jsx';
-import { CartDrawer } from './components/CartDrawer.jsx';
 
 import { HomePage } from './pages/HomePage.jsx';
 import { ProductsPage } from './pages/ProductsPage.jsx';
@@ -19,12 +18,13 @@ import { PortfolioPage } from './pages/PortfolioPage.jsx';
 import { AboutPage } from './pages/AboutPage.jsx';
 import { ContactPage } from './pages/ContactPage.jsx';
 import { WishlistPage, ComparePage } from './pages/WishlistComparePage.jsx';
+import { CartPage } from './pages/CartPage.jsx';
+import { MyOrdersPage } from './pages/MyOrdersPage.jsx';
 import { LoginPage, RegisterPage } from './pages/AuthPages.jsx';
 import { RequireAdmin, AdminLayout } from './pages/AdminPages.jsx';
 import './App.css';
 
 function Shell() {
-  const [cartOpen, setCartOpen] = useState(false);
   const location = useLocation();
    const hideHeader = location.pathname === "/login";
 
@@ -32,7 +32,7 @@ function Shell() {
 
   return (
     <div className="min-h-screen bg-elite-bg dark:bg-[#151312] text-zinc-900 dark:text-zinc-100">
-      {!hideHeader && <Header onCartOpen={() => setCartOpen(true)} />}
+      {!hideHeader && <Header />}
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -43,6 +43,8 @@ function Shell() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/compare" element={<ComparePage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/my-orders" element={<MyOrdersPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/admin/*" element={<RequireAdmin><AdminLayout /></RequireAdmin>} />
@@ -50,7 +52,6 @@ function Shell() {
         </Routes>
       </main>
       <Footer />
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
       <Toaster richColors position="top-center" />
     </div>
   );

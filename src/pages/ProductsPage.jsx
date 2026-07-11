@@ -12,7 +12,8 @@ export function ProductsPage() {
   const [cat, setCat] = useState('all');
   const [sort, setSort] = useState('popular');
   const [page, setPage] = useState(1);
-  const perPage = 8;
+  const [expanded, setExpanded] = useState({});
+  const perPage = 50;
   const cats = ['all', 'doors', 'kitchen', 'wardrobe', 'office', 'custom'];
 
   const filtered = useMemo(() => {
@@ -82,11 +83,11 @@ export function ProductsPage() {
               <div className="absolute top-3 right-3 flex flex-col gap-1.5">
                 <button
                   onClick={() => toggleWishlist(p.id)}
-                  className={`w-8 h-8 rounded-full bg-white/95 flex items-center justify-center text-[15px] ${wishlist.includes(p.id) ? 'text-red-500' : 'text-zinc-600'}`}
+                  className={`w-8 h-8 rounded-full bg-white/95 dark:bg-zinc-800/90 flex items-center justify-center text-[15px] ${wishlist.includes(p.id) ? 'text-red-500' : 'text-zinc-600 dark:text-zinc-400'}`}
                 >♥</button>
                 <button
                   onClick={() => toggleCompare(p.id)}
-                  className={`w-8 h-8 rounded-full bg-white/95 flex items-center justify-center text-[12px] ${compare.includes(p.id) ? 'text-elite-primary' : 'text-zinc-600'}`}
+                  className={`w-8 h-8 rounded-full bg-white/95 dark:bg-zinc-800/90 flex items-center justify-center text-[12px] ${compare.includes(p.id) ? 'text-elite-primary' : 'text-zinc-600 dark:text-zinc-400'}`}
                 >⇄</button>
               </div>
             </div>
@@ -105,49 +106,46 @@ export function ProductsPage() {
 
 
             <div className="p-4">
-  <div className="text-[11.6px] uppercase tracking-wide text-zinc-500">
-    {t.categories[p.category]}
-  </div>
-
-  <Link
-    to={`/product/${p.id}`}
-    className="font-medium hover:text-elite-primary"
-  >
-    {p.name[lang]}
-  </Link>
-
-  <div className="text-[13.7px] text-zinc-500 mt-1">
-    {p.desc[lang]}
-  </div>
-
-  <div className="mt-3">
-    <div className="flex items-center justify-between">
-      <div className="font-semibold">
-        {p.price === 0 ? "—" : formatUZS(p.price)}
-      </div>
-
-      <span
-        className={`text-sm font-medium ${
-          p.stock > 0 ? "text-green-600" : "text-red-600"
-        }`}
-      >
-        {p.stock > 0 ? `Omborda: ${p.stock} ta` : "Tugagan"}
-      </span>
-    </div>
-
-    <button
-      onClick={() => addToCart(p.id)}
-      disabled={p.stock === 0}
-      className={`w-full mt-3 px-3.5 py-2 rounded-full text-[13px] ${
-        p.stock === 0
-          ? "bg-gray-400 cursor-not-allowed text-white"
-          : "bg-elite-primary text-white hover:bg-[#7b5233]"
-      }`}
-    >
-      {p.stock === 0 ? "Tugagan" : t.product_card.order}
-    </button>
-  </div>
-</div>
+              <div className="text-[11.6px] uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                {t.categories[p.category]}
+              </div>
+              <Link
+                to={`/product/${p.id}`}
+                className="font-medium text-zinc-900 dark:text-zinc-100 hover:text-elite-primary block truncate"
+              >
+                {p.name[lang]}
+              </Link>
+              <div
+                onClick={() => setExpanded(prev => ({ ...prev, [p.id]: !prev[p.id] }))}
+                className="text-[13.7px] text-zinc-500 dark:text-zinc-400 mt-1 cursor-pointer select-none hover:text-elite-primary dark:hover:text-amber-400 transition"
+                style={expanded[p.id] ? { display: '-webkit-box', WebkitLineClamp: 'unset', WebkitBoxOrient: 'vertical', overflow: 'visible' } : { display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
+              >
+                {p.desc[lang]}
+              </div>
+              <div className="flex items-center justify-between mt-3">
+                <div className="font-semibold text-[14px] text-zinc-900 dark:text-zinc-100">
+                  {p.price === 0 ? "—" : formatUZS(p.price)}
+                </div>
+                <span
+                  className={`text-[12px] font-medium ${
+                    p.stock > 0 ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
+                  }`}
+                >
+                  {p.stock > 0 ? `Omborda: ${p.stock} ta` : "Tugagan"}
+                </span>
+              </div>
+              <button
+                onClick={() => addToCart(p.id)}
+                disabled={p.stock === 0}
+                className={`w-full mt-3 px-4 py-2 rounded-full text-[13px] font-medium transition ${
+                  p.stock === 0
+                    ? "bg-gray-300 dark:bg-zinc-700 cursor-not-allowed text-gray-500 dark:text-zinc-500"
+                    : "bg-elite-primary text-white hover:bg-[#7b5233]"
+                }`}
+              >
+                {p.stock === 0 ? "Tugagan" : t.product_card.order}
+              </button>
+            </div>
           </div>
         ))}
       </div>

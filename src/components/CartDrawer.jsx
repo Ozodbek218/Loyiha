@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { useI18n } from '../context/I18nContext.jsx';
@@ -7,14 +8,14 @@ import './CartDrawer.css';
 
 export function CartDrawer({ open, onClose }) {
   const { t, lang } = useI18n();
-  // const { cart, setCart, products, addToCart } = useStore();
+  const navigate = useNavigate();
   const {
-  cart,
-  setCart,
-  products,
-  setProducts,
-  addToCart,
-} = useStore();
+    cart,
+    setCart,
+    products,
+    setProducts,
+    addToCart,
+  } = useStore();
 
   const items = cart
     .map(c => {
@@ -90,7 +91,7 @@ export function CartDrawer({ open, onClose }) {
                 <span className="cart-drawer__total-value">{formatUZS(total)}</span>
               </div>
               <button
-                onClick={() => { toast.success('Order created (mock)'); onClose(); }}
+                onClick={() => { onClose(); navigate('/cart'); }}
                 className="cart-drawer__checkout-btn"
               >
                 {t.cart.checkout}

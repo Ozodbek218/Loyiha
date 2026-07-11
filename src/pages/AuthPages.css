@@ -1,4 +1,4 @@
-/* AuthPages.css - Qora fonli */
+/* AuthPages.css */
 
 .auth-page {
   min-height: 78vh;
@@ -6,25 +6,39 @@
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
+  background-color: #f8f5f2;
+}
+
+.dark .auth-page {
   background-color: #121212;
 }
 
 .auth-card {
   width: 100%;
   max-width: 420px;
-  background-color: #1a1a1a;
+  background-color: #ffffff;
   border-radius: 28px;
-  border: 1px solid #3a3a3a;
+  border: 1px solid #e5d7c8;
   padding: 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.dark .auth-card {
+  background-color: #1a1a1a;
+  border-color: #3a3a3a;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 .auth-tabs {
   display: flex;
-  background-color: #252525;
+  background-color: #f0ebe5;
   border-radius: 9999px;
   padding: 6px;
   margin-bottom: 24px;
+}
+
+.dark .auth-tabs {
+  background-color: #252525;
 }
 
 .auth-tab {
@@ -34,6 +48,10 @@
   font-size: 14px;
   font-weight: 500;
   transition: all 0.3s;
+  color: #71717a;
+}
+
+.dark .auth-tab {
   color: #cccccc;
 }
 
@@ -45,14 +63,22 @@
 .auth-title {
   font-family: var(--font-display, system-ui);
   font-size: 30px;
-  color: #ffffff;
+  color: #18181b;
   margin-bottom: 6px;
 }
 
+.dark .auth-title {
+  color: #ffffff;
+}
+
 .auth-subtitle {
-  color: #aaaaaa;
+  color: #71717a;
   font-size: 14.5px;
   margin-bottom: 24px;
+}
+
+.dark .auth-subtitle {
+  color: #aaaaaa;
 }
 
 /* Google Button */
@@ -63,9 +89,9 @@
   justify-content: center;
   gap: 10px;
   padding: 14px;
-  border: 1px solid #444444;
-  background-color: #1f1f1f;
-  color: #e0e0e0;
+  border: 1px solid #d6d3cd;
+  background-color: #ffffff;
+  color: #3f3f46;
   border-radius: 9999px;
   font-size: 14.5px;
   font-weight: 500;
@@ -73,7 +99,17 @@
   transition: background-color 0.2s;
 }
 
+.dark .google-btn {
+  border-color: #444444;
+  background-color: #1f1f1f;
+  color: #e0e0e0;
+}
+
 .google-btn:hover {
+  background-color: #f5f0eb;
+}
+
+.dark .google-btn:hover {
   background-color: #2a2a2a;
 }
 
@@ -87,7 +123,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #666666;
+  color: #a1a1aa;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -99,6 +135,15 @@
   content: '';
   flex: 1;
   height: 1px;
+  background-color: #e5d7c8;
+}
+
+.dark .divider {
+  color: #666666;
+}
+
+.dark .divider::before,
+.dark .divider::after {
   background-color: #333333;
 }
 
@@ -116,19 +161,29 @@
 
 .form-label {
   font-size: 14px;
-  color: #cccccc;
+  color: #52525b;
   margin-bottom: 6px;
 }
 
+.dark .form-label {
+  color: #cccccc;
+}
+
 .form-input {
-  background-color: #252525;
-  border: 1px solid #444444;
-  color: #ffffff;
+  background-color: #f5f0eb;
+  border: 1px solid #d6d3cd;
+  color: #18181b;
   padding: 14px 16px;
   border-radius: 12px;
   font-size: 15px;
   outline: none;
   transition: border 0.2s;
+}
+
+.dark .form-input {
+  background-color: #252525;
+  border-color: #444444;
+  color: #ffffff;
 }
 
 .form-input:focus {
@@ -144,8 +199,12 @@
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #888888;
+  color: #a1a1aa;
   font-size: 13px;
+}
+
+.dark .show-btn {
+  color: #888888;
 }
 
 /* Submit Button */
@@ -170,20 +229,32 @@
 /* Switch Text */
 .switch-text {
   text-align: center;
-  color: #aaaaaa;
+  color: #71717a;
   font-size: 14px;
   margin-top: 16px;
 }
 
+.dark .switch-text {
+  color: #aaaaaa;
+}
+
 .link-btn {
-  color: #dfb792;
+  color: #8B5E3C;
   font-weight: 500;
   background: none;
   border: none;
   cursor: pointer;
 }
 
-.forgot-link {
+.dark .link-btn {
   color: #dfb792;
+}
+
+.forgot-link {
+  color: #8B5E3C;
   text-decoration: none;
+}
+
+.dark .forgot-link {
+  color: #dfb792;
 }
