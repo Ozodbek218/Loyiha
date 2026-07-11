@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../context/I18nContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -30,6 +31,69 @@ export function Header() {
   ];
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
+
+  const mobileMenu = menuOpen && createPortal(
+    <div className="mobile-menu" onClick={closeMenu}>
+      <div className="mobile-menu-panel" onClick={e => e.stopPropagation()}>
+        <div className="mobile-menu-header">
+          <div className="brand-name">{settings.logo}</div>
+          <button className="mobile-menu-close" onClick={closeMenu}>✕</button>
+        </div>
+
+        <nav className="mobile-nav">
+          {links.map(l => (
+            <Link
+              key={l.to}
+              to={l.to}
+              onClick={closeMenu}
+              className={`mobile-nav-link ${loc.pathname === l.to ? 'active' : ''}`}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mobile-menu-divider" />
+
+        <div className="mobile-actions">
+          <Link to="/compare" onClick={closeMenu} className="mobile-action-link">
+            {t.common.compare} {compare.length > 0 && <span className="mobile-badge">{compare.length}</span>}
+          </Link>
+          <Link to="/wishlist" onClick={closeMenu} className="mobile-action-link">
+            {t.common.wishlist} {wishlist.length > 0 && <span className="mobile-badge">{wishlist.length}</span>}
+          </Link>
+          <Link to="/cart" onClick={closeMenu} className="mobile-action-link">
+            {t.cart.title} {cartCount > 0 && <span className="mobile-badge">{cartCount}</span>}
+          </Link>
+          {user && (
+            <Link to="/my-orders" onClick={closeMenu} className="mobile-action-link">
+              {t.profile.my_orders}
+            </Link>
+          )}
+        </div>
+
+        <div className="mobile-menu-divider" />
+
+        <div className="mobile-auth">
+          {!user ? (
+            <Link to="/login" onClick={closeMenu} className="mobile-login-btn">{t.nav.login}</Link>
+          ) : (
+            <ProfileDropdown />
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
 
   return (
     <header className="header">
@@ -113,59 +177,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      {menuOpen && (
-        <div className="mobile-menu" onClick={closeMenu}>
-          <div className="mobile-menu-panel" onClick={e => e.stopPropagation()}>
-            <div className="mobile-menu-header">
-              <div className="brand-name">{settings.logo}</div>
-              <button className="mobile-menu-close" onClick={closeMenu}>✕</button>
-            </div>
-
-            <nav className="mobile-nav">
-              {links.map(l => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  onClick={closeMenu}
-                  className={`mobile-nav-link ${loc.pathname === l.to ? 'active' : ''}`}
-                >
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="mobile-menu-divider" />
-
-            <div className="mobile-actions">
-              <Link to="/compare" onClick={closeMenu} className="mobile-action-link">
-                {t.common.compare} {compare.length > 0 && <span className="mobile-badge">{compare.length}</span>}
-              </Link>
-              <Link to="/wishlist" onClick={closeMenu} className="mobile-action-link">
-                {t.common.wishlist} {wishlist.length > 0 && <span className="mobile-badge">{wishlist.length}</span>}
-              </Link>
-              <Link to="/cart" onClick={closeMenu} className="mobile-action-link">
-                {t.cart.title} {cartCount > 0 && <span className="mobile-badge">{cartCount}</span>}
-              </Link>
-              {user && (
-                <Link to="/my-orders" onClick={closeMenu} className="mobile-action-link">
-                  {t.profile.my_orders}
-                </Link>
-              )}
-            </div>
-
-            <div className="mobile-menu-divider" />
-
-            <div className="mobile-auth">
-              {!user ? (
-                <Link to="/login" onClick={closeMenu} className="mobile-login-btn">{t.nav.login}</Link>
-              ) : (
-                <ProfileDropdown />
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      {mobileMenu}
     </header>
   );
 }
