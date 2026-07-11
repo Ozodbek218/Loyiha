@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useI18n } from '../context/I18nContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
+import { useSettings } from '../context/SettingsContext.jsx';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
 import { formatUZS } from '../components/Icon.jsx';
 import { PRODUCT_IMAGES } from '../data/products.js';
@@ -19,6 +20,7 @@ export function RequireAdmin({ children }) {
 
 export function AdminLayout() {
   const { t } = useI18n();
+  const { settings } = useSettings();
   const loc = useLocation();
   const [collapsed, setCollapsed] = useState(false);
 
@@ -36,7 +38,7 @@ export function AdminLayout() {
     <div className="admin-layout">
       <aside className={`admin-sidebar ${collapsed ? 'admin-sidebar--collapsed' : ''}`}>
         <div className="admin-sidebar-header">
-          {!collapsed && <div className="admin-logo">ELITE DOOR</div>}
+          {!collapsed && <div className="admin-logo">{settings.logo}</div>}
           <button onClick={() => setCollapsed(!collapsed)} className="admin-sidebar-toggle">
             {collapsed ? '»' : '«'}
           </button>
@@ -573,19 +575,57 @@ function AdminMessages() {
 /* ====================== SETTINGS ====================== */
 function AdminSettings() {
   const { t } = useI18n();
-  const [s, setS] = useLocalStorage('elite_settings', { logo: 'Elite Door', phone: '+998 78 150 45 45', email: 'hello@elitedoor.uz', telegram: '@elitedoor', color: '#8B5E3C' });
+  const { settings, updateSettings } = useSettings();
+  const [local, setLocal] = useState({ ...settings });
+
+  const handleChange = (key, value) => {
+    setLocal(prev => ({ ...prev, [key]: value }));
+  };
+
+  const save = () => {
+    updateSettings(local);
+    toast.success(t.profile.save);
+  };
+
+  const fields = [
+    { key: 'logo', label: 'Logo / Brand name', type: 'text' },
+    { key: 'subtitle', label: 'Subtitle', type: 'text' },
+    { key: 'phone', label: 'Phone', type: 'text' },
+    { key: 'phone2', label: 'Phone 2', type: 'text' },
+    { key: 'email', label: 'Email', type: 'email' },
+    { key: 'address', label: 'Address', type: 'text' },
+    { key: 'telegram', label: 'Telegram', type: 'text' },
+    { key: 'whatsapp', label: 'WhatsApp', type: 'text' },
+    { key: 'instagram', label: 'Instagram', type: 'text' },
+    { key: 'tagline', label: 'Tagline', type: 'text', full: true },
+    { key: 'color', label: 'Primary color', type: 'color' },
+  ];
 
   return (
     <div>
       <h2 className="admin-page-title">{t.admin.settings}</h2>
       <div className="settings-card">
-        {Object.entries(s).map(([k, v]) => (
-          <label key={k} className="form-label">
-            {k}
-            <input value={v} onChange={e => setS({ ...s, [k]: e.target.value })} className="form-input" />
-          </label>
-        ))}
-        <button onClick={() => toast.success('Settings saved')} className="save-btn">{t.profile.save}</button>
+        <div className="settings-grid">
+          {fields.map(f => (
+            <label key={f.key} className={`form-label ${f.full ? 'col-span-2' : ''}`}>
+              {f.label}
+              {f.type === 'color' ? (
+                <div className="color-row">
+                  <input type="color" value={local[f.key] || '#8B5E3C'} onChange={e => handleChange(f.key, e.target.value)} className="color-input" />
+                  <span className="color-value">{local[f.key]}</span>
+                </div>
+              ) : (
+                <input
+                  type={f.type}
+                  value={local[f.key] || ''}
+                  onChange={e => handleChange(f.key, e.target.value)}
+                  className="form-input"
+                />
+              )}
+            </label>
+          ))}
+        </div>
+        <button onClick={save} className="save-btn">{t.profile.save}</button>
       </div>
     </div>
   );

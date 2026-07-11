@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useI18n } from '../context/I18nContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
+import { useSettings } from '../context/SettingsContext.jsx';
 import { sendContactToTelegram } from '../services/telegram.js';
 import './ContactPage.css';
 
 export function ContactPage() {
   const { t } = useI18n();
   const { messages, setMessages } = useStore();
+  const { settings } = useSettings();
   const [form, setForm] = useState({ name: '', phone: '', message: '' });
 
   const submit = (e) => {
@@ -40,10 +42,10 @@ export function ContactPage() {
           <p className="contact-description">{t.contact_page.p}</p>
 
           <div className="contact-details">
-            <div><b>{t.contact_page.address}:</b> {t.contact_page.address_v}</div>
-            <div><b>Tel:</b> +998 94 398-25-55</div>
-            <div><b>Email:</b> hello@elitedoor.uz</div>
-            <div><b>Telegram / WhatsApp:</b> +998 20 016-08-52</div>
+            <div><b>{t.contact_page.address}:</b> {settings.address}</div>
+            <div><b>Tel:</b> {settings.phone}</div>
+            <div><b>Email:</b> {settings.email}</div>
+            <div><b>Telegram / WhatsApp:</b> {settings.whatsapp}</div>
             <div><b>{t.contact_page.hours}:</b> {t.contact_page.hours_v}</div>
           </div>
 

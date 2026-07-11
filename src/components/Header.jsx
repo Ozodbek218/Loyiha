@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../context/I18nContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useStore } from '../context/StoreContext.jsx';
+import { useSettings } from '../context/SettingsContext.jsx';
 import { LangSwitch } from './LangSwitch.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { ProfileDropdown } from './ProfileDropdown.jsx';
@@ -12,6 +13,7 @@ export function Header() {
   const { t } = useI18n();
   const { user } = useAuth();
   const { cart, wishlist, compare } = useStore();
+  const { settings } = useSettings();
   
   const cartCount = cart.reduce((a, c) => a + c.qty, 0);
   const loc = useLocation();
@@ -36,8 +38,8 @@ export function Header() {
             </svg>
           </div>
           <div className="logo-text">
-            <div className="brand-name">ELITE DOOR</div>
-            {!isAdmin && <div className="brand-subtitle">Tashkent • Since 2009</div>}
+            <div className="brand-name">{settings.logo}</div>
+            {!isAdmin && <div className="brand-subtitle">{settings.subtitle}</div>}
           </div>
         </Link>
 

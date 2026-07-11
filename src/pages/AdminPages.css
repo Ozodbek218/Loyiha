@@ -524,7 +524,51 @@
 .dark .read-btn { background-color: #2a2a2a; color: #d4d4d8; }
 
 /* Settings */
-.settings-card { max-width: 560px; }
+.settings-card { max-width: 700px; }
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.settings-grid .col-span-2 {
+  grid-column: span 2;
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.color-input {
+  width: 40px;
+  height: 36px;
+  border: 1px solid #d6d3cd;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 2px;
+  background: none;
+}
+.dark .color-input { border-color: #444; }
+
+.color-value {
+  font-size: 13px;
+  color: #71717a;
+  font-family: monospace;
+}
+.dark .color-value { color: #a1a1aa; }
+
+@media (max-width: 640px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+  .settings-grid .col-span-2 {
+    grid-column: span 1;
+  }
+}
 
 .form-label {
   display: block;

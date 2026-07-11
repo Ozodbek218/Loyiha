@@ -6,6 +6,7 @@ import { translations } from './data/translations.js';
 import { I18nCtx } from './context/I18nContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { StoreProvider } from './context/StoreContext.jsx';
+import { SettingsProvider } from './context/SettingsContext.jsx';
 import { useLocalStorage } from './hooks/useLocalStorage.js';
 
 import { Header } from './components/Header.jsx';
@@ -64,11 +65,13 @@ export default function App() {
   return (
     <I18nCtx.Provider value={{ lang, setLang, t }}>
       <AuthProvider>
-        <BrowserRouter>
-          <StoreProvider>
-            <Shell />
-          </StoreProvider>
-        </BrowserRouter>
+        <SettingsProvider>
+          <BrowserRouter>
+            <StoreProvider>
+              <Shell />
+            </StoreProvider>
+          </BrowserRouter>
+        </SettingsProvider>
       </AuthProvider>
     </I18nCtx.Provider>
   );

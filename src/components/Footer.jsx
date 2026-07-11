@@ -1,20 +1,22 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../context/I18nContext.jsx';
+import { useSettings } from '../context/SettingsContext.jsx';
 import './Footer.css';
 
 export function Footer() {
   const { t } = useI18n();
+  const { settings } = useSettings();
   return (
     <footer className="footer">
       <div className="footer__container">
         {/* Column 1: Logo & Tagline */}
         <div className="footer__column">
-          <div className="footer__logo">ELITE DOOR</div>
-          <p className="footer__tagline">{t.footer.tagline}</p>
+          <div className="footer__logo">{settings.logo}</div>
+          <p className="footer__tagline">{settings.tagline}</p>
           <div className="footer__social">
-            <a href="https://t.me/Hojiakbar_255" className="footer__social-link">T</a>
-            <a href="https://wa.me/qr/VEKUZFFJM2HEP1" className="footer__social-link">W</a>
-            <a href="https://www.instagram.com/hojiakbar__255?igsh=MXQwamloaDl3dXhiNQ==" className="footer__social-link">I</a>
+            <a href={`https://t.me/${settings.telegram.replace('@', '')}`} className="footer__social-link">T</a>
+            <a href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}`} className="footer__social-link">W</a>
+            <a href={`https://www.instagram.com/${settings.instagram}`} className="footer__social-link">I</a>
           </div>
         </div>
 
@@ -60,16 +62,16 @@ export function Footer() {
         <div className="footer__column">
           <div className="footer__section-title">{t.footer.contacts}</div>
           <div className="footer__contact-info">
-            <div>+998 94 398-25-55</div>
-            <div>hello@elitedoor.uz</div>
-            <div>Tashkent, Chilanzar</div>
+            <div>{settings.phone}</div>
+            <div>{settings.email}</div>
+            <div>{settings.address}</div>
           </div>
         </div>
       </div>
 
       {/* Bottom Copyright */}
       <div className="footer__bottom">
-        © 2026 Elite Door • {t.footer.rights}
+        © 2026 {settings.logo} • {t.footer.rights}
       </div>
     </footer>
   );
