@@ -17,14 +17,17 @@
 .footer__container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 56px 20px;
+  padding: 40px 20px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 40px;
+  gap: 32px;
   font-size: 14px;
   color: #52525b;
   font-size: 17px;
   font-weight: 600;
+}
+@media (max-width: 480px) {
+  .footer__container { padding: 32px 16px; gap: 28px; }
 }
 .dark .footer__container {
   color: #a1a1aa;

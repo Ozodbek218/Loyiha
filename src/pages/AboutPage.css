@@ -25,7 +25,7 @@
 /* Title & Lead */
 .about-title {
   font-family: var(--font-display, system-ui);
-  font-size: 44px;
+  font-size: clamp(28px, 8vw, 44px);
   line-height: 1.1;
   margin-bottom: 0.5rem;
   color: #18181b;
@@ -62,10 +62,13 @@
 /* Image */
 .about-image {
   width: 100%;
-  height: 380px;
+  height: 280px;
   object-fit: cover;
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+@media (min-width: 640px) {
+  .about-image { height: 380px; border-radius: 24px; }
 }
 
 /* Mission */
@@ -97,7 +100,7 @@
 /* Milestones */
 .section-title {
   font-family: var(--font-display, system-ui);
-  font-size: 30px;
+  font-size: clamp(24px, 6vw, 30px);
   margin: 3rem 0 1.25rem;
   color: #18181b;
 }
@@ -116,6 +119,11 @@
 @media (max-width: 768px) {
   .milestones-row {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .milestones-row {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -166,6 +174,11 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+@media (max-width: 400px) {
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+}
 
 .stat-card {
   background-color: rgba(139, 94, 60, 0.06);
@@ -211,6 +224,11 @@
 @media (max-width: 768px) {
   .values-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .values-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -267,7 +285,7 @@
 /* Team */
 .team-title {
   font-family: var(--font-display, system-ui);
-  font-size: 30px;
+  font-size: clamp(24px, 6vw, 30px);
   margin: 3rem 0 1.25rem;
   color: #18181b;
 }
@@ -279,18 +297,21 @@
 .team-grid {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 }
 
 .team-card {
   background-color: #ffffff;
   border-radius: 16px;
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.25rem;
   border: 1px solid #eadfd2;
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.75rem;
   transition: box-shadow 0.2s, transform 0.2s;
+}
+@media (max-width: 480px) {
+  .team-card { padding: 0.75rem 1rem; }
 }
 
 .team-card:hover {

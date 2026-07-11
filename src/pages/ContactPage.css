@@ -31,7 +31,7 @@
 
 .contact-title {
   font-family: var(--font-display, system-ui);
-  font-size: 44px;
+  font-size: clamp(28px, 8vw, 44px);
   color: #18181b;
   margin-bottom: 12px;
 }
@@ -102,6 +102,9 @@
   border-radius: 24px;
   padding: 32px;
   border: 1px solid #e5d7c8;
+}
+@media (max-width: 480px) {
+  .contact-form { padding: 20px; border-radius: 18px; }
 }
 
 .dark .contact-form {

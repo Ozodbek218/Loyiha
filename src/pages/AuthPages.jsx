@@ -11,7 +11,7 @@ function AuthCard({ initialMode = 'signin' }) {
   const nav = useNavigate();
   
   const [mode, setMode] = useState(initialMode);
-  const [signin, setSignin] = useState({ email: 'admin@elitedoor.uz', password: 'elite123' });
+  const [signin, setSignin] = useState({ email: '', password: '' });
   const [signup, setSignup] = useState({ first: '', last: '', email: '', phone: '', password: '', confirm: '' });
   const [show, setShow] = useState(false);
 
@@ -61,7 +61,7 @@ function AuthCard({ initialMode = 'signin' }) {
           {mode === 'signin' ? t.auth.login : t.auth.register}
         </h2>
         <p className="auth-subtitle">
-          {mode === 'signin' ? t.auth.demo_admin : 'Create an account and continue shopping securely.'}
+          {mode === 'signin' ? 'Kirish uchun email va parolni kiriting.' : 'Create an account and continue shopping securely.'}
         </p>
 
         {/* Google Button */}
@@ -116,7 +116,7 @@ function AuthCard({ initialMode = 'signin' }) {
 
             <div className="switch-text">
               {t.auth.no_account} 
-              <button type="button" onClick={() => setMode('signup')} className="link-btn">Register</button>
+              <button type="button" onClick={() => setMode('signup')} className="link-btn">{t.auth.register}</button>
             </div>
           </form>
         ) : (

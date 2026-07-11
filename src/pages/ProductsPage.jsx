@@ -36,7 +36,7 @@ export function ProductsPage() {
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12">
       <div className="mb-7">
-        <h1 className="font-display text-[44px]">{t.products_page.title}</h1>
+        <h1 className="font-display text-[28px] sm:text-[36px] lg:text-[44px]">{t.products_page.title}</h1>
         <p className="text-zinc-600 dark:text-zinc-400">{t.products_page.subtitle}</p>
       </div>
 
@@ -45,7 +45,7 @@ export function ProductsPage() {
           value={q}
           onChange={e => { setQ(e.target.value); setPage(1); }}
           placeholder={t.products_page.searchPh}
-          className="flex-1 min-w-60 rounded-full px-4 py-3 bg-white dark:bg-zinc-900 border border-[#e2cfba] dark:border-zinc-800 outline-none"
+          className="flex-1 min-w-0 sm:min-w-60 rounded-full px-4 py-3 bg-white dark:bg-zinc-900 border border-[#e2cfba] dark:border-zinc-800 outline-none"
         />
         <div className="flex gap-2 flex-wrap">
           {cats.map(c => (

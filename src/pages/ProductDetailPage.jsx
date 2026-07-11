@@ -13,13 +13,13 @@ export function ProductDetailPage() {
   if (!p) return <div className="p-12 text-center text-zinc-500 dark:text-zinc-400">Product not found</div>;
 
   return (
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 grid lg:grid-cols-2 gap-12">
-      <div className="rounded-[26px] overflow-hidden ring-1 ring-[#e5d4c3] dark:ring-zinc-800 bg-white dark:bg-zinc-900">
-        <img src={p.image} className="w-full h-[520px] object-cover" alt={p.name[lang]} />
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-8 lg:py-12 grid lg:grid-cols-2 gap-8 lg:gap-12">
+      <div className="rounded-[20px] lg:rounded-[26px] overflow-hidden ring-1 ring-[#e5d4c3] dark:ring-zinc-800 bg-white dark:bg-zinc-900">
+        <img src={p.image} className="w-full h-[280px] sm:h-[400px] lg:h-[520px] object-cover" alt={p.name[lang]} />
       </div>
       <div>
         <div className="text-[12px] uppercase tracking-widest text-elite-clay dark:text-amber-300/85">{t.categories[p.category]}</div>
-        <h1 className="font-display text-[44px] leading-tight mt-2 text-zinc-900 dark:text-zinc-50">{p.name[lang]}</h1>
+        <h1 className="font-display text-[28px] sm:text-[36px] lg:text-[44px] leading-tight mt-2 text-zinc-900 dark:text-zinc-50">{p.name[lang]}</h1>
         <div className="mt-2 text-amber-500">{"★".repeat(Math.round(p.rating))} <span className="text-zinc-500 text-sm ml-1">{p.rating}</span></div>
         <p className="mt-5 text-zinc-600 dark:text-zinc-300 text-[17px]">{p.desc[lang]}</p>
         <div className="mt-6 text-[26px] font-semibold text-zinc-900 dark:text-zinc-100">

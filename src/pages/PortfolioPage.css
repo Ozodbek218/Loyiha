@@ -15,7 +15,7 @@
 
 .portfolio-title {
   font-family: var(--font-display, system-ui);
-  font-size: 44px;
+  font-size: clamp(28px, 8vw, 44px);
   color: #18181b;
   margin-bottom: 8px;
 }
@@ -84,7 +84,7 @@
 /* Portfolio Grid */
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -111,6 +111,9 @@
   height: 260px;
   object-fit: cover;
   transition: transform 0.4s;
+}
+@media (max-width: 480px) {
+  .portfolio-image { height: 180px; }
 }
 
 .portfolio-card:hover .portfolio-image {

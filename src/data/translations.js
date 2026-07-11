@@ -187,8 +187,7 @@ export const translations = {
       first: "Ism", last: "Familiya", phone: "Telefon", confirm: "Parolni tasdiqlang",
       remember: "Eslab qolish", forgot: "Parol esdan chiqdimi?",
       no_account: "Akkauntingiz yo'qmi?", have_account: "Akkauntingiz bormi?",
-      create: "Ro'yxatdan o'tish", signin: "Kirish",
-      demo_admin: "Demo admin: admin@elitedoor.uz / elite123"
+      create: "Ro'yxatdan o'tish", signin: "Kirish"
     },
     admin: {
       title: "Admin panel", dashboard: "Boshqaruv",
@@ -345,8 +344,7 @@ export const translations = {
       first: "Имя", last: "Фамилия", phone: "Телефон", confirm: "Подтвердите пароль",
       remember: "Запомнить меня", forgot: "Забыли пароль?",
       no_account: "Нет аккаунта?", have_account: "Есть аккаунт?",
-      create: "Зарегистрироваться", signin: "Войти",
-      demo_admin: "Демо админ: admin@elitedoor.uz / elite123"
+      create: "Зарегистрироваться", signin: "Войти"
     },
     admin: {
       title: "Админ-панель", dashboard: "Дашборд",
@@ -503,8 +501,7 @@ export const translations = {
       first: "First name", last: "Last name", phone: "Phone", confirm: "Confirm password",
       remember: "Remember me", forgot: "Forgot password?",
       no_account: "No account?", have_account: "Have an account?",
-      create: "Create account", signin: "Sign in",
-      demo_admin: "Demo admin: admin@elitedoor.uz / elite123"
+      create: "Create account", signin: "Sign in"
     },
     admin: {
       title: "Admin Dashboard", dashboard: "Dashboard",

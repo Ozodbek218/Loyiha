@@ -46,23 +46,30 @@
 }
 
 .logo-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   background-color: #9c6644; /* elite-primary */
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   box-shadow: 0 4px 6px -1px rgba(156, 102, 68, 0.25);
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .logo-icon { width: 40px; height: 40px; border-radius: 13px; }
 }
 
 .logo-text .brand-name {
   font-family: var(--font-display, system-ui);
-  font-size: 20.5px;
+  font-size: 18px;
   line-height: 1.1;
   letter-spacing: -0.015em;
   color: #18181b;
+}
+@media (min-width: 640px) {
+  .logo-text .brand-name { font-size: 20.5px; }
 }
 
 .dark .logo-text .brand-name {
@@ -117,19 +124,25 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
   .header-actions {
-    gap: 12px;
+    gap: 10px;
   }
+}
+
+@media (max-width: 420px) {
+  .header-actions { gap: 4px; }
+  .header-divider { display: none; }
 }
 
 .action-btn {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 9999px;
   display: flex;
   align-items: center;
@@ -139,6 +152,10 @@
   transition: background-color 0.2s;
   border: none;
   cursor: pointer;
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .action-btn { width: 36px; height: 36px; }
 }
 
 .dark .action-btn {
@@ -200,14 +217,15 @@
 
 /* Auth Buttons */
 .login-btn {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: 9999px;
   background-color: #221a13;
   color: white;
   text-decoration: none;
   transition: opacity 0.2s;
+  white-space: nowrap;
 }
 
 .login-btn:hover {
@@ -283,3 +301,195 @@
   color: #1a1a1a;
   border-color: #dfb792;
 }
+
+/* ── Burger Button (mobile only) ── */
+.burger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+@media (max-width: 768px) {
+  .burger-btn { display: flex; }
+}
+
+.burger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #3f3f46;
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+.dark .burger-line { background-color: #d4d4d8; }
+
+.burger-line.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.burger-line.open:nth-child(2) {
+  opacity: 0;
+}
+.burger-line.open:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ── Desktop icons hidden on mobile ── */
+.desktop-icons {
+  display: contents;
+}
+@media (max-width: 768px) {
+  .desktop-icons { display: none; }
+}
+
+/* ── Mobile Menu Overlay ── */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 90;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobile-menu-panel {
+  width: min(320px, 85vw);
+  height: 100%;
+  background-color: #fff;
+  padding: 1.5rem;
+  overflow-y: auto;
+  animation: slideIn 0.25s ease-out;
+}
+.dark .mobile-menu-panel {
+  background-color: #1a1a1a;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.mobile-menu-header .brand-name {
+  font-family: var(--font-display, system-ui);
+  font-size: 20px;
+  font-weight: 700;
+  color: #18181b;
+}
+.dark .mobile-menu-header .brand-name { color: #f4f4f5; }
+
+.mobile-menu-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: #f5f0eb;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3f3f46;
+  transition: background-color 0.15s;
+}
+.mobile-menu-close:hover { background-color: #e5d7c8; }
+.dark .mobile-menu-close { background-color: #2a2a2a; color: #d4d4d8; }
+.dark .mobile-menu-close:hover { background-color: #3a3a3a; }
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #3f3f46;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.mobile-nav-link:hover { background-color: #f5f0eb; }
+.mobile-nav-link.active {
+  background-color: #f0ebe5;
+  color: #8B5E3C;
+}
+.dark .mobile-nav-link { color: #d4d4d8; }
+.dark .mobile-nav-link:hover { background-color: #252525; }
+.dark .mobile-nav-link.active { background-color: #2c2c2c; color: #dfb792; }
+
+.mobile-menu-divider {
+  height: 1px;
+  background-color: #e5d7c8;
+  margin: 1rem 0;
+}
+.dark .mobile-menu-divider { background-color: #3a3a3a; }
+
+.mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-action-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #52525b;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.mobile-action-link:hover { background-color: #f5f0eb; }
+.dark .mobile-action-link { color: #a1a1aa; }
+.dark .mobile-action-link:hover { background-color: #252525; }
+
+.mobile-badge {
+  background-color: #8B5E3C;
+  color: #fff;
+  font-size: 11px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.mobile-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-login-btn {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  border-radius: 9999px;
+  background-color: #221a13;
+  color: #fff;
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.mobile-login-btn:hover { opacity: 0.9; }
+.dark .mobile-login-btn { background-color: #d9a979; color: #261a0f; }
